@@ -1,0 +1,230 @@
+@prefix : <http://laws.vietnam.gov.vn/ontology#> .
+@prefix law: <http://laws.vietnam.gov.vn/resource#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+### ========================================== ###
+### VĂN BẢN LUẬT GỐC - LUẬT DÂN SỰ           ###
+### ========================================== ###
+
+law:CivilCode2015 a :Law ;
+    :documentNumber "91/2015/QH13" ;
+    :documentYear "2015"^^xsd:gYear ;
+    :title "Bộ luật Dân sự"@vi ;
+    :title "Civil Code"@en ;
+    :issuingDate "2015-11-24"^^xsd:date ;
+    :effectiveDate "2017-01-01"^^xsd:date ;
+    :status "Còn hiệu lực" ;
+    :hasIssuingBody law:NationalAssembly ;
+    :belongsToField law:CivilLaw .
+
+### CẤU TRÚC LUẬT DÂN SỰ ###
+law:Chapter1_Part1 a :Chapter ;
+    :chapterNumber 1 ;
+    :content "NHỮNG QUY ĐỊNH CHUNG"@vi .
+
+law:Article1 a :Article ;
+    :articleNumber 1 ;
+    :content "Bộ luật Dân sự quy định địa vị pháp lý, chuẩn mực pháp lý cho cách ứng xử của cá nhân, pháp nhân..."@vi ;
+    :partOf law:Chapter1_Part1 .
+
+law:Article2 a :Article ;
+    :articleNumber 2 ;
+    :content "Quyền dân sự"@vi ;
+    :partOf law:Chapter1_Part1 .
+
+law:Clause1_Article2 a :Clause ;
+    :clauseNumber 1 ;
+    :content "Quyền dân sự được công nhận, tôn trọng, bảo vệ và bảo đảm theo Hiến pháp và pháp luật."@vi ;
+    :partOf law:Article2 .
+
+law:PointA_Clause1_Article2 a :Point ;
+    :pointLetter "a" ;
+    :content "Quyền dân sự của cá nhân không bị hạn chế, trừ trường hợp luật có quy định khác."@vi ;
+    :partOf law:Clause1_Article2 .
+
+### ========================================== ###
+### NGHỊ ĐỊNH HƯỚNG DẪN THI HÀNH            ###
+### ========================================== ###
+
+law:Decree01_2017 a :Decree ;
+    :documentNumber "01/2017/NĐ-CP" ;
+    :documentYear "2017"^^xsd:gYear ;
+    :title "Nghị định hướng dẫn thi hành Bộ luật Dân sự"@vi ;
+    :issuingDate "2017-01-01"^^xsd:date ;
+    :effectiveDate "2017-01-15"^^xsd:date ;
+    :status "Còn hiệu lực" ;
+    :hasIssuingBody law:Government ;
+    :belongsToField law:CivilLaw ;
+    :implements law:CivilCode2015 .
+
+### ĐIỀU KHOẢN CHI TIẾT HÓA ###
+law:Article1_Decree01 a :Article ;
+    :articleNumber 1 ;
+    :content "Hướng dẫn chi tiết về quyền dân sự theo Điều 2 Bộ luật Dân sự"@vi ;
+    :specifiesDetailsOf law:Article2 ;
+    :implementsProvisionOf law:Article2 .
+
+### ========================================== ###
+### THÔNG TƯ HƯỚNG DẪN CHI TIẾT             ###
+### ========================================== ###
+
+law:Circular01_2018 a :Circular ;
+    :documentNumber "01/2018/TT-BTP" ;
+    :documentYear "2018"^^xsd:gYear ;
+    :title "Thông tư hướng dẫn thực hiện Nghị định 01/2017/NĐ-CP"@vi ;
+    :issuingDate "2018-03-01"^^xsd:date ;
+    :effectiveDate "2018-04-01"^^xsd:date ;
+    :status "Còn hiệu lực" ;
+    :hasIssuingBody law:Ministry ;
+    :belongsToField law:CivilLaw ;
+    :implements law:Decree01_2017 .
+
+### ========================================== ###
+### VĂN BẢN SỬA ĐỔI, BỔ SUNG                ###
+### ========================================== ###
+
+law:LawAmend2020 a :Law ;
+    :documentNumber "45/2020/QH14" ;
+    :documentYear "2020"^^xsd:gYear ;
+    :title "Luật sửa đổi, bổ sung một số điều của Bộ luật Dân sự"@vi ;
+    :issuingDate "2020-06-15"^^xsd:date ;
+    :effectiveDate "2020-07-01"^^xsd:date ;
+    :status "Còn hiệu lực" ;
+    :hasIssuingBody law:NationalAssembly ;
+    :amends law:CivilCode2015 .
+
+### ĐIỀU KHOẢN SỬA ĐỔI CỤ THỂ ###
+law:Article1_Amend2020 a :Article ;
+    :articleNumber 1 ;
+    :content "Sửa đổi, bổ sung Điều 2 Bộ luật Dân sự"@vi ;
+    :amendsArticle law:Article2 ;
+    :replacesContent law:Article2 .
+
+law:Article2_Amended a :Article ;
+    :articleNumber 2 ;
+    :content "QUYỀN DÂN SỰ (Đã được sửa đổi) 1. Quyền dân sự được công nhận, tôn trọng, bảo vệ và bảo đảm... 2. Việc thực hiện quyền dân sự phải bảo đảm không xâm phạm lợi ích quốc gia..."@vi ;
+    :partOf law:Chapter1_Part1 .
+
+### ========================================== ###
+### QUAN HỆ NGOẠI LỆ & ĐẶC BIỆT             ###
+### ========================================== ###
+
+law:SpecialLaw2021 a :Law ;
+    :documentNumber "12/2021/QH14" ;
+    :title "Luật Chuyên ngành về Bảo vệ Người tiêu dùng"@vi ;
+    :hasIssuingBody law:NationalAssembly ;
+    :belongsToField law:CivilLaw ;
+    :isSpecialProvisionOf law:CivilCode2015 .
+
+law:Article5_SpecialLaw a :Article ;
+    :articleNumber 5 ;
+    :content "Quy định đặc biệt về quyền của người tiêu dùng"@vi ;
+    :isExceptionTo law:Article2 ;
+    :derogatesFrom law:PointA_Clause1_Article2 .
+
+### ========================================== ###
+### ĐỊNH NGHĨA PHÁP LÝ                       ###
+### ========================================== ###
+
+law:Definition1 a :Definition ;
+    :content "Giao dịch dân sự là hợp đồng hoặc hành vi pháp lý đơn phương làm phát sinh, thay đổi hoặc chấm dứt quyền, nghĩa vụ dân sự."@vi .
+
+law:Article116_CivilCode a :Article ;
+    :articleNumber 116 ;
+    :content "Giao dịch dân sự"@vi ;
+    :defines law:Definition1 ;
+    :partOf law:Chapter1_Part1 .
+
+### ========================================== ###
+### QUAN HỆ THAM CHIẾU & ÁP DỤNG            ###
+### ========================================== ###
+
+law:Article10_Decree01 a :Article ;
+    :articleNumber 10 ;
+    :content "Áp dụng quy định tại Điều 116 Bộ luật Dân sự để xác định tính hợp pháp của giao dịch"@vi ;
+    :cites law:Article116_CivilCode ;
+    :appliesProvisionOf law:Article116_CivilCode ;
+    :followsProvisionOf law:Article116_CivilCode .
+
+### ========================================== ###
+### QUAN HỆ TRÁI NGƯỢC & MÂU THUẪN          ###
+### ========================================== ###
+
+law:OldRegulation2010 a :Decree ;
+    :documentNumber "99/2010/NĐ-CP" ;
+    :documentYear "2010"^^xsd:gYear ;
+    :title "Quy định cũ về giao dịch dân sự"@vi ;
+    :status "Hết hiệu lực" ;
+    :expiryDate "2017-01-01"^^xsd:date .
+
+law:Article5_OldReg a :Article ;
+    :articleNumber 5 ;
+    :content "Quy định cũ trái với Bộ luật Dân sự mới"@vi ;
+    :contradictsProvisionOf law:Article116_CivilCode .
+
+### ========================================== ###
+### PHIÊN BẢN VÀ LỊCH SỬ HIỆU LỰC          ###
+### ========================================== ###
+
+law:Version1_Article2 a :Version ;
+    :content "Phiên bản gốc của Điều 2"@vi ;
+    :validFrom "2017-01-01"^^xsd:date ;
+    :validUntil "2020-06-30"^^xsd:date .
+
+law:Version2_Article2 a :Version ;
+    :content "Phiên bản sửa đổi của Điều 2"@vi ;
+    :validFrom "2020-07-01"^^xsd:date ;
+    :supersedes law:Version1_Article2 .
+
+law:Article2 :hasVersion law:Version1_Article2, law:Version2_Article2 .
+
+### ========================================== ###
+### TỪ KHÓA VÀ CHỦ ĐỀ                       ###
+### ========================================== ###
+
+law:KeywordRights skos:prefLabel "quyền dân sự"@vi ;
+    skos:prefLabel "civil rights"@en .
+
+law:KeywordTransaction skos:prefLabel "giao dịch dân sự"@vi ;
+    skos:prefLabel "civil transaction"@en .
+
+law:Article2 :hasKeyword law:KeywordRights .
+law:Article116_CivilCode :hasKeyword law:KeywordTransaction .
+
+### ========================================== ###
+### QUAN HỆ ĐIỀU KIỆN ÁP DỤNG               ###
+### ========================================== ###
+
+law:Article3_Decree01 a :Article ;
+    :articleNumber 3 ;
+    :content "Quy định này chỉ áp dụng cho các giao dịch có giá trị từ 100 triệu đồng trở lên"@vi ;
+    :appliesWhen "Giá trị giao dịch >= 100.000.000 VND" ;
+    :appliesTo "Tổ chức, cá nhân tham gia giao dịch dân sự" ;
+    :excludes "Giao dịch giữa các thành viên trong gia đình" .
+
+### ========================================== ###
+### VÍ DỤ QUAN HỆ BỔ SUNG & THAY THẾ        ###
+### ========================================== ###
+
+law:SupplementaryDecree2022 a :Decree ;
+    :documentNumber "15/2022/NĐ-CP" ;
+    :title "Nghị định bổ sung một số quy định về bảo vệ quyền lợi người yếu thế"@vi ;
+    :supplements law:CivilCode2015 ;
+    :addsAfter law:Article2 .
+
+law:NewArticle2a a :Article ;
+    :articleNumber "2a" ;
+    :content "Bổ sung quy định về bảo vệ người yếu thế trong quan hệ dân sự"@vi ;
+    :addsAfter law:Article2 .
+
+### ========================================== ###
+### VĂN BẢN BÃI BỎ                         ###
+### ========================================== ###
+
+law:AbolishingDecree2023 a :Decree ;
+    :documentNumber "20/2023/NĐ-CP" ;
+    :title "Nghị định bãi bỏ một số văn bản quy phạm pháp luật hết hiệu lực"@vi ;
+    :abolishes law:OldRegulation2010 .
