@@ -4,7 +4,7 @@ import requests
 
 ZIP_URL = "https://phapdien.moj.gov.vn/TraCuuPhapDien/Files/BoPhapDienDienTu.zip"
 
-PATH = "./LOD-OWL/data-sources/crawl/data/"
+PATH = "./LOD-OWL/crawl/data/"
 
 def download_and_extract_zip():
     """Tải và giải nén file zip"""

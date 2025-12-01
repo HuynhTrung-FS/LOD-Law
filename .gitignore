@@ -1,3 +1,10 @@
 crawl/data
 venv
 .env
+*.pyc
+__pycache__/
+.venv/
+/data/*
+*.log
+processed_files_*.txt
+error_log.txt

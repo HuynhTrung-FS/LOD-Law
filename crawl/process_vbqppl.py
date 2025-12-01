@@ -1,6 +1,24 @@
 import requests
 from bs4 import BeautifulSoup
 
+from queries.law_queries import LawQueries
+from utils.extract_data_to_graphdb import create_rdf_graph, insert_to_graphdb
+import re
+
+def process_and_insert(vbqppl_data):
+    """Main method to process data and insert to GraphDB"""
+    print(f"Processing {len(vbqppl_data)} documents...")
+    
+    # Create RDF graph
+    rdf_graph = create_rdf_graph(vbqppl_data)
+    print(f"Created RDF graph with {len(rdf_graph)} triples")
+    
+    # Insert to GraphDB
+    success = insert_to_graphdb(rdf_graph)
+    
+    return success
+
+
 def process_vbqppl():
     vbqppls = []
     count = 0
@@ -30,21 +48,24 @@ def process_vbqppl():
 
             # Tìm div.fulltext làm nội dung chính
             print("Finding div.fulltext")
-            div_text = soup.select_one('div.fulltext')
-            content_html = div_text if div_text else toanvan  # Nếu không có div.fulltext, dùng toanvan
+            div_fulltext = soup.select_one('div.fulltext')
+            print("div_fulltext content: ", div_fulltext)
+            content_html = div_fulltext if div_fulltext else toanvan  # Nếu không có div.fulltext, dùng toanvan
+            print("content_html content: ", content_html)
 
             print("Processing content")
             # Xử lý type
             type_html = None
             if toanvan.find("table"):
                 next_elem = toanvan.find("table").next_sibling
-                if next_elem and next_elem.name == "p" and next_elem.get("align") == "center":
+                if next_elem and next_elem.name == "p" and next_elem.get("align") == "CENTER":
                     type_html = next_elem
                 elif next_elem and next_elem.next_sibling:
                     type_html = next_elem.next_sibling
             else:
                 # Tìm <p align="center"> đầu tiên trong toanvan
-                center_p = toanvan.find("p", align="center")
+                center_p = toanvan.find("p", align="CENTER")
+                print("center value: ", center_p)
                 if center_p:
                     if "<br>" in center_p.text:
                         type_html = center_p.find("strong") or center_p
@@ -54,15 +75,22 @@ def process_vbqppl():
             # Xử lý number từ table trong div.fulltext hoặc toanvan
             print("Finding table")
             table_html = content_html.find("table") if content_html else None
+            print("table_html content: ", table_html)
             number = None
             if table_html:
                 divs = table_html.find_all("div")
+                print("divs content: ", divs)
                 if len(divs) > 2 and ": " in divs[2].text:
                     number = divs[2].text.split(": ")[1]
+                elif divs and ":" in divs[2].text:
+                    extract_text = re.sub(r'\s+', '', divs[2].text)
+                    number = extract_text.split(":")[1]
                 elif divs:
                     number = divs[-1].text  # Lấy div cuối nếu không có ": "
 
+            print("number content: ", number)
             print("Creating Vbqppl object")
+            print(type_html)
             vbqppl = {
                 "vbqppl_id": vbqppl_id,
                 "content": content_html.text if content_html else toanvan.text,
@@ -70,20 +98,25 @@ def process_vbqppl():
                 "type": type_html.text if type_html else "",
                 "number": number if number else ""
             }
+            print("Created Vbqppl object:", vbqppl)
             vbqppls.append(vbqppl)
+            print(create_rdf_graph(vbqppls))
 
-            # if count % 10 == 0:
-            #     # save_data(vbqppls)
-            #     vbqppls.clear()
-            # count += 1
-            # print(f"Processed {count}")
+            if count % 10 == 0:
+                process_and_insert(vbqppls)
+                vbqppls.clear()
+            count += 1
+            print(f"Processed {count}")
         except Exception as e:
             print(f"Error fetching vbqppl_id {vbqppl_id}: {str(e)}")
             continue
 
     # Lưu các bản ghi còn lại
-    # save_data(vbqppls)
+    process_and_insert(vbqppls)
     print(vbqppls)
-    # print("Successfully completed")
+    print("Successfully completed")
 
 process_vbqppl()
+# if __name__ == "__main__":
+#     a = LawQueries.get_all_laws()
+#     print(a)

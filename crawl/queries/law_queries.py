@@ -2,7 +2,6 @@
 Resuable SPARQL queries for Vietnamese Law System
 Similar to SQLAlchemy model queries
 """
-
 from models.graphdb_connection import get_sparql_session
 
 class LawQueries:
@@ -21,9 +20,12 @@ class LawQueries:
                     onto:documentNumber ?number ;
                     onto:documentYear ?year ;
                     onto:status ?status .
-                    
+
                 FILTER(lang(?title) = "vi")
             }}
             ORDER BY DESC(?year)
             LIMIT 100
         """
+
+        with get_sparql_session() as session:
+            return session.execute_query(query)

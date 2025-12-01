@@ -26,6 +26,12 @@
     rdfs:comment "Các văn bản quy phạm pháp luật của Việt Nam"@vi ;
     rdfs:comment "Legal normative documents of Vietnam"@en .
 
+:Constitution a owl:Class ;
+    rdfs:subClassOf :LegalDocument ;
+    rdfs:label "Hiến pháp"@vi ;
+    rdfs:label "Constitution"@en ;
+    rdfs:comment "Văn bản pháp luật có hiệu lực pháp lý cao nhất, do Quốc hội ban hành"@vi .
+
 :Law a owl:Class ;
     rdfs:subClassOf :LegalDocument ;
     rdfs:label "Luật"@vi ;
@@ -392,6 +398,12 @@
     rdfs:label "is special provision of"@en ;
     rdfs:comment "Là quy định riêng của quy định chung"@vi ;
     owl:inverseOf :isGeneralProvisionFor .
+
+:isBasedOnConstitution a owl:ObjectProperty ;
+    rdfs:domain :LegalDocument ;
+    rdfs:range :Constitution ;
+    rdfs:label "dựa trên Hiến pháp"@vi ;
+    rdfs:label "is based on constitution"@en .
 
 ### ========================================== ###
 ### OBJECT PROPERTIES - ĐIỀU KIỆN & PHẠM VI   ###

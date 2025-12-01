@@ -19,3 +19,9 @@
 ```
 
 - Exit venv environment: Type 'deactivate' and then press 'Enter'
+
+# Run python module:
+
+```
+  python -m <tên_module>
+```
