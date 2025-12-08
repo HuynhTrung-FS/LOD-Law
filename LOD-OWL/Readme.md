@@ -3,7 +3,7 @@
 - File: LOD-OWL/docker-compose.yml
 
 ```
-    docker compose up -d
+  docker compose up -d
 ```
 
 # Run file ontology to setup graphDB folllowed by ontology:

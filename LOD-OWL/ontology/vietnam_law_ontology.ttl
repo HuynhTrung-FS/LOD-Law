@@ -12,9 +12,9 @@
 <http://laws.vietnam.gov.vn/ontology> a owl:Ontology ;
     dct:title "Hệ thống Pháp luật Việt Nam Ontology"@vi ;
     dct:title "Vietnamese Law System Ontology"@en ;
-    dct:description "Ontology mô tả cấu trúc và mối quan hệ trong hệ thống pháp luật Việt Nam"@vi ;
-    dct:created "2025-11-05"^^xsd:date ;
-    owl:versionInfo "1.0" .
+    dct:description "Ontology mô tả cấu trúc và mối quan hệ trong hệ thống pháp luật Việt Nam theo thứ bậc pháp lý"@vi ;
+    dct:created "2025-12-01"^^xsd:date ;
+    owl:versionInfo "2.0" .
 
 ### ========================================== ###
 ### CLASSES - PHÂN CẤP VĂN BẢN PHÁP LUẬT      ###
@@ -23,73 +23,196 @@
 :LegalDocument a owl:Class ;
     rdfs:label "Văn bản pháp luật"@vi ;
     rdfs:label "Legal Document"@en ;
-    rdfs:comment "Các văn bản quy phạm pháp luật của Việt Nam"@vi ;
-    rdfs:comment "Legal normative documents of Vietnam"@en .
+    rdfs:comment "Lớp gốc - Các văn bản quy phạm pháp luật của Việt Nam"@vi .
+
+### === CẤP I: HIẾN ĐỊNH === ###
 
 :Constitution a owl:Class ;
     rdfs:subClassOf :LegalDocument ;
     rdfs:label "Hiến pháp"@vi ;
     rdfs:label "Constitution"@en ;
-    rdfs:comment "Văn bản pháp luật có hiệu lực pháp lý cao nhất, do Quốc hội ban hành"@vi .
+    rdfs:comment "Cấp I - Văn bản pháp luật cao nhất, do Quốc hội ban hành"@vi .
+
+### === CẤP II: LUẬT VÀ NGHỊ QUYẾT CỦA QUỐC HỘI === ###
+
+:NationalAssemblyDocument a owl:Class ;
+    rdfs:subClassOf :LegalDocument ;
+    rdfs:label "Văn bản của Quốc hội"@vi ;
+    rdfs:label "National Assembly Document"@en ;
+    rdfs:comment "Cấp II - Văn bản do Quốc hội ban hành"@vi .
 
 :Law a owl:Class ;
-    rdfs:subClassOf :LegalDocument ;
+    rdfs:subClassOf :NationalAssemblyDocument ;
     rdfs:label "Luật"@vi ;
     rdfs:label "Law"@en ;
-    rdfs:comment "Văn bản do Quốc hội ban hành"@vi .
+    rdfs:comment "Luật chuyên biệt do Quốc hội ban hành"@vi .
+
+:Code a owl:Class ;
+    rdfs:subClassOf :NationalAssemblyDocument ;
+    rdfs:label "Bộ luật"@vi ;
+    rdfs:label "Code"@en ;
+    rdfs:comment "Văn bản pháp luật toàn diện điều chỉnh một ngành luật cơ bản"@vi .
+
+:NationalAssemblyResolution a owl:Class ;
+    rdfs:subClassOf :NationalAssemblyDocument ;
+    rdfs:label "Nghị quyết của Quốc hội"@vi ;
+    rdfs:label "National Assembly Resolution"@en ;
+    rdfs:comment "Nghị quyết do Quốc hội ban hành"@vi .
+
+### === CẤP III: PHÁP LỆNH VÀ NGHỊ QUYẾT CỦA UBTVQH === ###
+
+:StandingCommitteeDocument a owl:Class ;
+    rdfs:subClassOf :LegalDocument ;
+    rdfs:label "Văn bản của UBTVQH"@vi ;
+    rdfs:label "Standing Committee Document"@en ;
+    rdfs:comment "Cấp III - Văn bản do Ủy ban Thường vụ Quốc hội ban hành"@vi .
+
+:Ordinance a owl:Class ;
+    rdfs:subClassOf :StandingCommitteeDocument ;
+    rdfs:label "Pháp lệnh"@vi ;
+    rdfs:label "Ordinance"@en ;
+    rdfs:comment "Pháp lệnh do UBTVQH ban hành"@vi .
+
+:StandingCommitteeResolution a owl:Class ;
+    rdfs:subClassOf :StandingCommitteeDocument ;
+    rdfs:label "Nghị quyết của UBTVQH"@vi ;
+    rdfs:label "Standing Committee Resolution"@en ;
+    rdfs:comment "Nghị quyết do UBTVQH ban hành"@vi .
+
+### === CẤP IV: VĂN BẢN CỦA CHỦ TỊCH NƯỚC === ###
+
+:PresidentDocument a owl:Class ;
+    rdfs:subClassOf :LegalDocument ;
+    rdfs:label "Văn bản của Chủ tịch nước"@vi ;
+    rdfs:label "President Document"@en ;
+    rdfs:comment "Cấp IV - Văn bản do Chủ tịch nước ban hành"@vi .
+
+:Order a owl:Class ;
+    rdfs:subClassOf :PresidentDocument ;
+    rdfs:label "Lệnh"@vi ;
+    rdfs:label "Order"@en ;
+    rdfs:comment "Lệnh do Chủ tịch nước ban hành"@vi .
+
+:PresidentialDecision a owl:Class ;
+    rdfs:subClassOf :PresidentDocument ;
+    rdfs:label "Quyết định của Chủ tịch nước"@vi ;
+    rdfs:label "Presidential Decision"@en ;
+    rdfs:comment "Quyết định do Chủ tịch nước ban hành"@vi .
+
+### === CẤP V: VĂN BẢN QUY ĐỊNH CHI TIẾT VÀ HƯỚNG DẪN === ###
+
+:ImplementingDocument a owl:Class ;
+    rdfs:subClassOf :LegalDocument ;
+    rdfs:label "Văn bản quy định chi tiết và hướng dẫn"@vi ;
+    rdfs:label "Implementing Document"@en ;
+    rdfs:comment "Cấp V - Văn bản quy định chi tiết, hướng dẫn thi hành"@vi .
 
 :Decree a owl:Class ;
-    rdfs:subClassOf :LegalDocument ;
+    rdfs:subClassOf :ImplementingDocument ;
     rdfs:label "Nghị định"@vi ;
     rdfs:label "Decree"@en ;
-    rdfs:comment "Văn bản do Chính phủ ban hành"@vi .
+    rdfs:comment "Nghị định do Chính phủ ban hành"@vi .
+
+:GovernmentResolution a owl:Class ;
+    rdfs:subClassOf :ImplementingDocument ;
+    rdfs:label "Nghị quyết của Chính phủ"@vi ;
+    rdfs:label "Government Resolution"@en ;
+    rdfs:comment "Nghị quyết do Chính phủ ban hành"@vi .
+
+:PrimeMinisterDecision a owl:Class ;
+    rdfs:subClassOf :ImplementingDocument ;
+    rdfs:label "Quyết định của Thủ tướng"@vi ;
+    rdfs:label "Prime Minister Decision"@en ;
+    rdfs:comment "Quyết định do Thủ tướng Chính phủ ban hành"@vi .
 
 :Circular a owl:Class ;
-    rdfs:subClassOf :LegalDocument ;
+    rdfs:subClassOf :ImplementingDocument ;
     rdfs:label "Thông tư"@vi ;
     rdfs:label "Circular"@en ;
-    rdfs:comment "Văn bản do Bộ, ngành ban hành"@vi .
+    rdfs:comment "Thông tư do Bộ trưởng, Thủ trưởng cơ quan ban hành"@vi .
 
-:Decision a owl:Class ;
-    rdfs:subClassOf :LegalDocument ;
-    rdfs:label "Quyết định"@vi ;
-    rdfs:label "Decision"@en ;
-    rdfs:comment "Quyết định của cơ quan nhà nước"@vi .
+:JointCircular a owl:Class ;
+    rdfs:subClassOf :ImplementingDocument ;
+    rdfs:label "Thông tư liên tịch"@vi ;
+    rdfs:label "Joint Circular"@en ;
+    rdfs:comment "Thông tư liên tịch do nhiều Bộ, ngành ban hành"@vi .
 
-:Resolution a owl:Class ;
+:SupremeCourtResolution a owl:Class ;
+    rdfs:subClassOf :ImplementingDocument ;
+    rdfs:label "Nghị quyết của Hội đồng Thẩm phán TANDTC"@vi ;
+    rdfs:label "Supreme Court Resolution"@en ;
+    rdfs:comment "Nghị quyết do Hội đồng Thẩm phán Tòa án nhân dân tối cao ban hành"@vi .
+
+### === CẤP VI: VĂN BẢN PHÁP LUẬT ĐỊA PHƯƠNG === ###
+
+:LocalDocument a owl:Class ;
     rdfs:subClassOf :LegalDocument ;
-    rdfs:label "Nghị quyết"@vi ;
-    rdfs:label "Resolution"@en ;
-    rdfs:comment "Nghị quyết của cơ quan nhà nước"@vi .
+    rdfs:label "Văn bản pháp luật địa phương"@vi ;
+    rdfs:label "Local Document"@en ;
+    rdfs:comment "Cấp VI - Văn bản do HĐND, UBND các cấp ban hành"@vi .
+
+:LocalCouncilResolution a owl:Class ;
+    rdfs:subClassOf :LocalDocument ;
+    rdfs:label "Nghị quyết của HĐND"@vi ;
+    rdfs:label "Local Council Resolution"@en ;
+    rdfs:comment "Nghị quyết do Hội đồng nhân dân các cấp ban hành"@vi .
+
+:LocalGovernmentDecision a owl:Class ;
+    rdfs:subClassOf :LocalDocument ;
+    rdfs:label "Quyết định của UBND"@vi ;
+    rdfs:label "Local Government Decision"@en ;
+    rdfs:comment "Quyết định do Ủy ban nhân dân các cấp ban hành"@vi .
 
 ### ========================================== ###
 ### CLASSES - CẤU TRÚC VĂN BẢN                ###
 ### ========================================== ###
 
+:StructuralComponent a owl:Class ;
+    rdfs:label "Thành phần cấu trúc"@vi ;
+    rdfs:label "Structural Component"@en ;
+    rdfs:comment "Lớp gốc cho các thành phần cấu trúc văn bản"@vi .
+
+:Part a owl:Class ;
+    rdfs:subClassOf :StructuralComponent ;
+    rdfs:label "Phần"@vi ;
+    rdfs:label "Part"@en ;
+    rdfs:comment "Phần trong Bộ luật (cao hơn Chương)"@vi .
+
 :Chapter a owl:Class ;
+    rdfs:subClassOf :StructuralComponent ;
     rdfs:label "Chương"@vi ;
     rdfs:label "Chapter"@en ;
     rdfs:comment "Chương trong văn bản pháp luật"@vi .
 
 :Section a owl:Class ;
+    rdfs:subClassOf :StructuralComponent ;
     rdfs:label "Mục"@vi ;
     rdfs:label "Section"@en ;
     rdfs:comment "Mục trong chương"@vi .
 
 :Article a owl:Class ;
+    rdfs:subClassOf :StructuralComponent ;
     rdfs:label "Điều"@vi ;
     rdfs:label "Article"@en ;
     rdfs:comment "Điều trong văn bản pháp luật"@vi .
 
 :Clause a owl:Class ;
+    rdfs:subClassOf :StructuralComponent ;
     rdfs:label "Khoản"@vi ;
     rdfs:label "Clause"@en ;
     rdfs:comment "Khoản trong điều"@vi .
 
 :Point a owl:Class ;
+    rdfs:subClassOf :StructuralComponent ;
     rdfs:label "Điểm"@vi ;
     rdfs:label "Point"@en ;
     rdfs:comment "Điểm trong khoản"@vi .
+
+:Subpoint a owl:Class ;
+    rdfs:subClassOf :StructuralComponent ;
+    rdfs:label "Tiểu điểm"@vi ;
+    rdfs:label "Subpoint"@en ;
+    rdfs:comment "Tiểu điểm trong điểm"@vi .
 
 ### ========================================== ###
 ### CLASSES - THỰC THỂ LIÊN QUAN              ###
@@ -103,12 +226,12 @@
 :LegalField a owl:Class ;
     rdfs:label "Lĩnh vực pháp lý"@vi ;
     rdfs:label "Legal Field"@en ;
-    rdfs:comment "Các lĩnh vực pháp luật như Dân sự, Hình sự, Hành chính"@vi .
+    rdfs:comment "Các lĩnh vực pháp luật"@vi .
 
-:LegalRelationship a owl:Class ;
-    rdfs:label "Quan hệ pháp lý"@vi ;
-    rdfs:label "Legal Relationship"@en ;
-    rdfs:comment "Mối quan hệ giữa các chủ thể pháp luật"@vi .
+:LegalSubject a owl:Class ;
+    rdfs:label "Chủ thể pháp luật"@vi ;
+    rdfs:label "Legal Subject"@en ;
+    rdfs:comment "Chủ thể được điều chỉnh bởi pháp luật"@vi .
 
 :Definition a owl:Class ;
     rdfs:label "Định nghĩa"@vi ;
@@ -120,6 +243,11 @@
     rdfs:label "Version"@en ;
     rdfs:comment "Phiên bản của văn bản hoặc điều khoản"@vi .
 
+:LegalHierarchyLevel a owl:Class ;
+    rdfs:label "Cấp thứ bậc pháp lý"@vi ;
+    rdfs:label "Legal Hierarchy Level"@en ;
+    rdfs:comment "Cấp độ trong thứ bập pháp luật (I-VI)"@vi .
+
 ### ========================================== ###
 ### DATATYPE PROPERTIES - THUỘC TÍNH MÔ TẢ   ###
 ### ========================================== ###
@@ -129,7 +257,7 @@
     rdfs:range xsd:string ;
     rdfs:label "số hiệu văn bản"@vi ;
     rdfs:label "document number"@en ;
-    rdfs:comment "Số hiệu định danh văn bản"@vi .
+    rdfs:comment "Số hiệu định danh văn bản (VD: 59/2020/QH14)"@vi .
 
 :documentYear a owl:DatatypeProperty ;
     rdfs:domain :LegalDocument ;
@@ -147,8 +275,7 @@
     rdfs:domain :LegalDocument ;
     rdfs:range xsd:date ;
     rdfs:label "ngày ban hành"@vi ;
-    rdfs:label "issuing date"@en ;
-    rdfs:comment "Ngày văn bản được ban hành"@vi .
+    rdfs:label "issuing date"@en .
 
 :promulgationDate a owl:DatatypeProperty ;
     rdfs:domain :LegalDocument ;
@@ -160,8 +287,7 @@
     rdfs:domain :LegalDocument ;
     rdfs:range xsd:date ;
     rdfs:label "ngày có hiệu lực"@vi ;
-    rdfs:label "effective date"@en ;
-    rdfs:comment "Ngày văn bản bắt đầu có hiệu lực"@vi .
+    rdfs:label "effective date"@en .
 
 :expiryDate a owl:DatatypeProperty ;
     rdfs:domain :LegalDocument ;
@@ -174,7 +300,37 @@
     rdfs:range xsd:string ;
     rdfs:label "tình trạng hiệu lực"@vi ;
     rdfs:label "status"@en ;
-    rdfs:comment "Trạng thái: Còn hiệu lực, Hết hiệu lực, Tạm ngừng"@vi .
+    rdfs:comment "Giá trị: Còn hiệu lực | Hết hiệu lực | Tạm ngừng"@vi .
+
+:hierarchyLevel a owl:DatatypeProperty ;
+    rdfs:domain :LegalDocument ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "cấp thứ bậc"@vi ;
+    rdfs:label "hierarchy level"@en ;
+    rdfs:comment "Cấp độ trong thứ bập pháp luật (1-6)"@vi .
+
+:content a owl:DatatypeProperty ;
+    rdfs:range xsd:string ;
+    rdfs:label "nội dung"@vi ;
+    rdfs:label "content"@en .
+
+:partNumber a owl:DatatypeProperty ;
+    rdfs:domain :Part ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "số phần"@vi ;
+    rdfs:label "part number"@en .
+
+:chapterNumber a owl:DatatypeProperty ;
+    rdfs:domain :Chapter ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "số chương"@vi ;
+    rdfs:label "chapter number"@en .
+
+:sectionNumber a owl:DatatypeProperty ;
+    rdfs:domain :Section ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:label "số mục"@vi ;
+    rdfs:label "section number"@en .
 
 :articleNumber a owl:DatatypeProperty ;
     rdfs:domain :Article ;
@@ -193,95 +349,131 @@
     rdfs:range xsd:string ;
     rdfs:label "ký tự điểm"@vi ;
     rdfs:label "point letter"@en ;
-    rdfs:comment "Ký tự định danh điểm (a, b, c...)"@vi .
+    rdfs:comment "Ký tự a, b, c, d..."@vi .
 
-:content a owl:DatatypeProperty ;
+:subpointSymbol a owl:DatatypeProperty ;
+    rdfs:domain :Subpoint ;
     rdfs:range xsd:string ;
-    rdfs:label "nội dung"@vi ;
-    rdfs:label "content"@en ;
-    rdfs:comment "Nội dung văn bản hoặc điều khoản"@vi .
-
-:chapterNumber a owl:DatatypeProperty ;
-    rdfs:domain :Chapter ;
-    rdfs:range xsd:positiveInteger ;
-    rdfs:label "số chương"@vi ;
-    rdfs:label "chapter number"@en .
-
-:sectionNumber a owl:DatatypeProperty ;
-    rdfs:domain :Section ;
-    rdfs:range xsd:positiveInteger ;
-    rdfs:label "số mục"@vi ;
-    rdfs:label "section number"@en .
+    rdfs:label "ký hiệu tiểu điểm"@vi ;
+    rdfs:label "subpoint symbol"@en ;
+    rdfs:comment "Ký hiệu -, +, *..."@vi .
 
 ### ========================================== ###
-### OBJECT PROPERTIES - QUAN HỆ GIỮA VĂN BẢN ###
+### OBJECT PROPERTIES - QUAN HỆ THỨ BẬP      ###
 ### ========================================== ###
 
-:hasIssuingBody a owl:ObjectProperty ;
+:isSubordinateTo a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:domain :LegalDocument ;
+    rdfs:range :LegalDocument ;
+    rdfs:label "tùy thuộc"@vi ;
+    rdfs:label "is subordinate to"@en ;
+    rdfs:comment "Quan hệ thứ bập - văn bản cấp dưới phải tuân thủ văn bản cấp cao hơn"@vi .
+
+:conformsTo a owl:ObjectProperty ;
+    rdfs:subPropertyOf :isSubordinateTo ;
+    rdfs:domain :LegalDocument ;
+    rdfs:range :LegalDocument ;
+    rdfs:label "phù hợp với"@vi ;
+    rdfs:label "conforms to"@en ;
+    rdfs:comment "Văn bản phải phù hợp với văn bản có hiệu lực cao hơn"@vi .
+
+:isBasedOnConstitution a owl:ObjectProperty ;
+    rdfs:subPropertyOf :conformsTo ;
+    rdfs:domain :LegalDocument ;
+    rdfs:range :Constitution ;
+    rdfs:label "dựa trên Hiến pháp"@vi ;
+    rdfs:label "is based on constitution"@en ;
+    rdfs:comment "Quan hệ cơ sở hiến định"@vi .
+
+### ========================================== ###
+### OBJECT PROPERTIES - CƠ QUAN BAN HÀNH     ###
+### ========================================== ###
+
+:hasIssuingBody a owl:ObjectProperty , owl:FunctionalProperty ;
     rdfs:domain :LegalDocument ;
     rdfs:range :IssuingBody ;
     rdfs:label "được ban hành bởi"@vi ;
-    rdfs:label "has issuing body"@en ;
-    rdfs:comment "Cơ quan có thẩm quyền ban hành văn bản"@vi .
+    rdfs:label "has issuing body"@en .
+
+:hasCoIssuingBody a owl:ObjectProperty ;
+    rdfs:domain :LegalDocument ;
+    rdfs:range :IssuingBody ;
+    rdfs:label "được đồng ban hành bởi"@vi ;
+    rdfs:label "has co-issuing body"@en ;
+    rdfs:comment "Dùng cho văn bản liên tịch"@vi .
+
+### ========================================== ###
+### OBJECT PROPERTIES - LĨNH VỰC             ###
+### ========================================== ###
 
 :belongsToField a owl:ObjectProperty ;
     rdfs:domain :LegalDocument ;
     rdfs:range :LegalField ;
     rdfs:label "thuộc lĩnh vực"@vi ;
-    rdfs:label "belongs to field"@en ;
-    rdfs:comment "Lĩnh vực pháp luật mà văn bản điều chỉnh"@vi .
+    rdfs:label "belongs to field"@en .
+
+:relatedToField a owl:ObjectProperty ;
+    rdfs:domain :LegalDocument ;
+    rdfs:range :LegalField ;
+    rdfs:label "liên quan đến lĩnh vực"@vi ;
+    rdfs:label "related to field"@en .
+
+### ========================================== ###
+### OBJECT PROPERTIES - QUAN HỆ GIỮA VĂN BẢN ###
+### ========================================== ###
 
 :implements a owl:ObjectProperty ;
-    rdfs:domain :LegalDocument ;
+    rdfs:domain :ImplementingDocument ;
     rdfs:range :LegalDocument ;
     rdfs:label "hướng dẫn thi hành"@vi ;
     rdfs:label "implements"@en ;
-    rdfs:comment "Văn bản hướng dẫn thi hành văn bản khác (VD: Nghị định hướng dẫn Luật)"@vi .
+    rdfs:comment "Văn bản hướng dẫn thi hành văn bản cấp cao hơn"@vi .
 
 :amends a owl:ObjectProperty ;
     rdfs:domain :LegalDocument ;
     rdfs:range :LegalDocument ;
     rdfs:label "sửa đổi"@vi ;
-    rdfs:label "amends"@en ;
-    rdfs:comment "Văn bản sửa đổi một phần văn bản khác"@vi .
+    rdfs:label "amends"@en .
 
 :supplements a owl:ObjectProperty ;
     rdfs:domain :LegalDocument ;
     rdfs:range :LegalDocument ;
     rdfs:label "bổ sung"@vi ;
-    rdfs:label "supplements"@en ;
-    rdfs:comment "Văn bản bổ sung nội dung cho văn bản khác"@vi .
+    rdfs:label "supplements"@en .
 
 :replaces a owl:ObjectProperty ;
     rdfs:domain :LegalDocument ;
     rdfs:range :LegalDocument ;
     rdfs:label "thay thế"@vi ;
-    rdfs:label "replaces"@en ;
-    rdfs:comment "Văn bản thay thế hoàn toàn văn bản cũ"@vi .
+    rdfs:label "replaces"@en .
 
 :abolishes a owl:ObjectProperty ;
     rdfs:domain :LegalDocument ;
     rdfs:range :LegalDocument ;
     rdfs:label "bãi bỏ"@vi ;
-    rdfs:label "abolishes"@en ;
-    rdfs:comment "Văn bản bãi bỏ văn bản khác"@vi .
+    rdfs:label "abolishes"@en .
 
 :suspends a owl:ObjectProperty ;
     rdfs:domain :LegalDocument ;
     rdfs:range :LegalDocument ;
     rdfs:label "tạm ngừng"@vi ;
-    rdfs:label "suspends"@en ;
-    rdfs:comment "Tạm ngừng hiệu lực của văn bản"@vi .
+    rdfs:label "suspends"@en .
 
 ### ========================================== ###
 ### OBJECT PROPERTIES - QUAN HỆ CẤU TRÚC     ###
 ### ========================================== ###
 
+:hasPart a owl:ObjectProperty ;
+    rdfs:domain :Code ;
+    rdfs:range :Part ;
+    rdfs:label "có phần"@vi ;
+    rdfs:label "has part"@en .
+
 :hasChapter a owl:ObjectProperty ;
-    rdfs:domain :LegalDocument ;
     rdfs:range :Chapter ;
     rdfs:label "có chương"@vi ;
-    rdfs:label "has chapter"@en .
+    rdfs:label "has chapter"@en ;
+    rdfs:comment "Domain: LegalDocument hoặc Part"@vi .
 
 :hasSection a owl:ObjectProperty ;
     rdfs:domain :Chapter ;
@@ -292,8 +484,7 @@
 :hasArticle a owl:ObjectProperty ;
     rdfs:range :Article ;
     rdfs:label "có điều"@vi ;
-    rdfs:label "has article"@en ;
-    rdfs:comment "Văn bản, chương hoặc mục có điều"@vi .
+    rdfs:label "has article"@en .
 
 :hasClause a owl:ObjectProperty ;
     rdfs:domain :Article ;
@@ -307,48 +498,44 @@
     rdfs:label "có điểm"@vi ;
     rdfs:label "has point"@en .
 
+:hasSubpoint a owl:ObjectProperty ;
+    rdfs:domain :Point ;
+    rdfs:range :Subpoint ;
+    rdfs:label "có tiểu điểm"@vi ;
+    rdfs:label "has subpoint"@en .
+
 :partOf a owl:ObjectProperty ;
+    rdfs:domain :StructuralComponent ;
+    rdfs:range owl:Thing ;
     rdfs:label "là phần của"@vi ;
-    rdfs:label "part of"@en ;
-    rdfs:comment "Quan hệ thuộc về cấu trúc cha"@vi .
+    rdfs:label "part of"@en .
 
 ### ========================================== ###
-### OBJECT PROPERTIES - THAM CHIẾU CƠ BẢN    ###
+### OBJECT PROPERTIES - THAM CHIẾU           ###
 ### ========================================== ###
 
 :references a owl:ObjectProperty ;
     rdfs:label "tham chiếu"@vi ;
-    rdfs:label "references"@en ;
-    rdfs:comment "Tham chiếu chung đến điều khoản khác"@vi .
+    rdfs:label "references"@en .
 
 :cites a owl:ObjectProperty ;
     rdfs:subPropertyOf :references ;
-    rdfs:domain :Article ;
-    rdfs:range :Article ;
     rdfs:label "viện dẫn"@vi ;
-    rdfs:label "cites"@en ;
-    rdfs:comment "Dẫn chiếu, trích dẫn điều khoản khác"@vi .
-
-### ========================================== ###
-### OBJECT PROPERTIES - ÁP DỤNG QUY ĐỊNH     ###
-### ========================================== ###
+    rdfs:label "cites"@en .
 
 :appliesProvisionOf a owl:ObjectProperty ;
     rdfs:label "áp dụng quy định của"@vi ;
-    rdfs:label "applies provision of"@en ;
-    rdfs:comment "Áp dụng quy định tại điều khoản khác"@vi .
+    rdfs:label "applies provision of"@en .
 
 :implementsProvisionOf a owl:ObjectProperty ;
     rdfs:subPropertyOf :appliesProvisionOf ;
     rdfs:label "thực hiện theo"@vi ;
-    rdfs:label "implements provision of"@en ;
-    rdfs:comment "Thực hiện theo quy định tại điều khoản khác"@vi .
+    rdfs:label "implements provision of"@en .
 
 :followsProvisionOf a owl:ObjectProperty ;
     rdfs:subPropertyOf :appliesProvisionOf ;
     rdfs:label "tuân theo"@vi ;
-    rdfs:label "follows provision of"@en ;
-    rdfs:comment "Tuân theo hướng dẫn tại điều khoản khác"@vi .
+    rdfs:label "follows provision of"@en .
 
 ### ========================================== ###
 ### OBJECT PROPERTIES - CHI TIẾT HÓA         ###
@@ -356,84 +543,82 @@
 
 :specifiesDetailsOf a owl:ObjectProperty ;
     rdfs:label "quy định chi tiết của"@vi ;
-    rdfs:label "specifies details of"@en ;
-    rdfs:comment "Quy định chi tiết cho điều khoản khác"@vi .
+    rdfs:label "specifies details of"@en .
 
 :elaboratesOn a owl:ObjectProperty ;
     rdfs:subPropertyOf :specifiesDetailsOf ;
     rdfs:label "làm rõ"@vi ;
-    rdfs:label "elaborates on"@en ;
-    rdfs:comment "Làm rõ, giải thích thêm về điều khoản"@vi .
+    rdfs:label "elaborates on"@en .
 
 ### ========================================== ###
-### OBJECT PROPERTIES - NGOẠI LỆ & ĐẶC BIỆT  ###
+### OBJECT PROPERTIES - NGOẠI LỆ             ###
 ### ========================================== ###
 
 :isExceptionTo a owl:ObjectProperty ;
     rdfs:label "là ngoại lệ của"@vi ;
-    rdfs:label "is exception to"@en ;
-    rdfs:comment "Quy định ngoại lệ của điều khoản khác"@vi .
+    rdfs:label "is exception to"@en .
 
 :derogatesFrom a owl:ObjectProperty ;
     rdfs:label "không áp dụng"@vi ;
-    rdfs:label "derogates from"@en ;
-    rdfs:comment "Không áp dụng quy định của điều khoản khác"@vi .
+    rdfs:label "derogates from"@en .
 
 :contradictsProvisionOf a owl:ObjectProperty ;
     rdfs:label "trái với"@vi ;
-    rdfs:label "contradicts provision of"@en ;
-    rdfs:comment "Trái với quy định tại điều khoản khác"@vi .
+    rdfs:label "contradicts provision of"@en .
 
 ### ========================================== ###
-### OBJECT PROPERTIES - QUAN HỆ CHUNG - RIÊNG ###
+### OBJECT PROPERTIES - QUAN HỆ CHUNG-RIÊNG  ###
 ### ========================================== ###
 
 :isGeneralProvisionFor a owl:ObjectProperty ;
     rdfs:label "là quy định chung cho"@vi ;
-    rdfs:label "is general provision for"@en ;
-    rdfs:comment "Là quy định chung cho các quy định riêng (VD: Luật Dân sự → Luật chuyên biệt)"@vi .
+    rdfs:label "is general provision for"@en .
 
 :isSpecialProvisionOf a owl:ObjectProperty ;
     rdfs:label "là quy định riêng của"@vi ;
     rdfs:label "is special provision of"@en ;
-    rdfs:comment "Là quy định riêng của quy định chung"@vi ;
     owl:inverseOf :isGeneralProvisionFor .
 
-:isBasedOnConstitution a owl:ObjectProperty ;
-    rdfs:domain :LegalDocument ;
-    rdfs:range :Constitution ;
-    rdfs:label "dựa trên Hiến pháp"@vi ;
-    rdfs:label "is based on constitution"@en .
+:isBasedOnCode a owl:ObjectProperty ;
+    rdfs:domain :Law ;
+    rdfs:range :Code ;
+    rdfs:label "dựa trên bộ luật"@vi ;
+    rdfs:label "is based on code"@en ;
+    rdfs:comment "Luật chuyên biệt dựa trên Bộ luật nền tảng"@vi .
 
 ### ========================================== ###
-### OBJECT PROPERTIES - ĐIỀU KIỆN & PHẠM VI   ###
+### OBJECT PROPERTIES - PHẠM VI ÁP DỤNG      ###
 ### ========================================== ###
 
 :appliesWhen a owl:ObjectProperty ;
     rdfs:label "áp dụng khi"@vi ;
-    rdfs:label "applies when"@en ;
-    rdfs:comment "Điều kiện áp dụng quy định"@vi .
+    rdfs:label "applies when"@en .
 
 :appliesTo a owl:ObjectProperty ;
+    rdfs:domain :LegalDocument ;
+    rdfs:range :LegalSubject ;
     rdfs:label "áp dụng cho"@vi ;
-    rdfs:label "applies to"@en ;
-    rdfs:comment "Đối tượng áp dụng của quy định"@vi .
+    rdfs:label "applies to"@en .
 
 :excludes a owl:ObjectProperty ;
     rdfs:label "loại trừ"@vi ;
-    rdfs:label "excludes"@en ;
-    rdfs:comment "Loại trừ đối tượng hoặc trường hợp"@vi .
+    rdfs:label "excludes"@en .
+
+:hasGeographicScope a owl:ObjectProperty ;
+    rdfs:domain :LocalDocument ;
+    rdfs:label "có phạm vi địa lý"@vi ;
+    rdfs:label "has geographic scope"@en ;
+    rdfs:comment "Phạm vi áp dụng của văn bản địa phương"@vi .
 
 ### ========================================== ###
-### OBJECT PROPERTIES - SỬA ĐỔI              ###
+### OBJECT PROPERTIES - SỬA ĐỔI CHI TIẾT     ###
 ### ========================================== ###
 
 :amendsArticle a owl:ObjectProperty ;
     rdfs:domain :Article ;
     rdfs:range :Article ;
     rdfs:label "sửa đổi điều"@vi ;
-    rdfs:label "amends article"@en ;
-    rdfs:comment "Điều mới sửa đổi điều cũ"@vi .
+    rdfs:label "amends article"@en .
 
 :amendsClause a owl:ObjectProperty ;
     rdfs:domain :Clause ;
@@ -448,121 +633,6 @@
     rdfs:label "amends point"@en .
 
 :addsAfter a owl:ObjectProperty ;
-    rdfs:domain :Article ;
-    rdfs:range :Article ;
-    rdfs:label "bổ sung sau"@vi ;
+    rdfs:label "thêm vào sau"@vi ;
     rdfs:label "adds after"@en ;
-    rdfs:comment "Bổ sung điều mới sau điều hiện có"@vi .
-
-:addsBefore a owl:ObjectProperty ;
-    rdfs:domain :Article ;
-    rdfs:range :Article ;
-    rdfs:label "bổ sung trước"@vi ;
-    rdfs:label "adds before"@en .
-
-:deletesArticle a owl:ObjectProperty ;
-    rdfs:domain :LegalDocument ;
-    rdfs:range :Article ;
-    rdfs:label "xóa bỏ điều"@vi ;
-    rdfs:label "deletes article"@en .
-
-:replacesContent a owl:ObjectProperty ;
-    rdfs:domain :Article ;
-    rdfs:range :Article ;
-    rdfs:label "thay thế nội dung"@vi ;
-    rdfs:label "replaces content"@en .
-
-### ========================================== ###
-### OBJECT PROPERTIES - NGỮ NGHĨA            ###
-### ========================================== ###
-
-:defines a owl:ObjectProperty ;
-    rdfs:domain :Article ;
-    rdfs:range :Definition ;
-    rdfs:label "định nghĩa"@vi ;
-    rdfs:label "defines"@en ;
-    rdfs:comment "Điều định nghĩa thuật ngữ pháp lý"@vi .
-
-:hasKeyword a owl:ObjectProperty ;
-    rdfs:domain :Article ;
-    rdfs:range skos:Concept ;
-    rdfs:label "có từ khóa"@vi ;
-    rdfs:label "has keyword"@en .
-
-:relatedToField a owl:ObjectProperty ;
-    rdfs:domain :LegalDocument ;
-    rdfs:range :LegalField ;
-    rdfs:label "liên quan đến lĩnh vực"@vi ;
-    rdfs:label "related to field"@en .
-
-### ========================================== ###
-### OBJECT PROPERTIES - THỜI GIAN            ###
-### ========================================== ###
-
-:hasVersion a owl:ObjectProperty ;
-    rdfs:range :Version ;
-    rdfs:label "có phiên bản"@vi ;
-    rdfs:label "has version"@en ;
-    rdfs:comment "Văn bản hoặc điều có phiên bản"@vi .
-
-:supersedes a owl:ObjectProperty ;
-    rdfs:domain :Version ;
-    rdfs:range :Version ;
-    rdfs:label "thay thế phiên bản"@vi ;
-    rdfs:label "supersedes"@en ;
-    rdfs:comment "Phiên bản mới thay thế phiên bản cũ"@vi .
-
-:validFrom a owl:DatatypeProperty ;
-    rdfs:range xsd:date ;
-    rdfs:label "có hiệu lực từ"@vi ;
-    rdfs:label "valid from"@en .
-
-:validUntil a owl:DatatypeProperty ;
-    rdfs:range xsd:date ;
-    rdfs:label "có hiệu lực đến"@vi ;
-    rdfs:label "valid until"@en .
-
-:suspendedFrom a owl:DatatypeProperty ;
-    rdfs:range xsd:date ;
-    rdfs:label "tạm ngừng từ"@vi ;
-    rdfs:label "suspended from"@en .
-
-### ========================================== ###
-### INDIVIDUALS - VÍ DỤ CƠ QUAN BAN HÀNH     ###
-### ========================================== ###
-
-law:NationalAssembly a :IssuingBody ;
-    rdfs:label "Quốc hội"@vi ;
-    rdfs:label "National Assembly"@en .
-
-law:Government a :IssuingBody ;
-    rdfs:label "Chính phủ"@vi ;
-    rdfs:label "Government"@en .
-
-law:Ministry a :IssuingBody ;
-    rdfs:label "Bộ, ngành"@vi ;
-    rdfs:label "Ministry"@en .
-
-### ========================================== ###
-### INDIVIDUALS - VÍ DỤ LĨNH VỰC PHÁP LÝ     ###
-### ========================================== ###
-
-law:CivilLaw a :LegalField ;
-    rdfs:label "Dân sự"@vi ;
-    rdfs:label "Civil Law"@en .
-
-law:CriminalLaw a :LegalField ;
-    rdfs:label "Hình sự"@vi ;
-    rdfs:label "Criminal Law"@en .
-
-law:AdministrativeLaw a :LegalField ;
-    rdfs:label "Hành chính"@vi ;
-    rdfs:label "Administrative Law"@en .
-
-law:LaborLaw a :LegalField ;
-    rdfs:label "Lao động"@vi ;
-    rdfs:label "Labor Law"@en .
-
-law:LandLaw a :LegalField ;
-    rdfs:label "Đất đai"@vi ;
-    rdfs:label "Land Law"@en .
+    rdfs:comment "Thêm điều khoản mới vào sau điều khoản được chỉ định"@vi .

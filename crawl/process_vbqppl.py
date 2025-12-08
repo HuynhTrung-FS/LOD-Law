@@ -80,9 +80,7 @@ def process_vbqppl():
             if table_html:
                 divs = table_html.find_all("div")
                 print("divs content: ", divs)
-                if len(divs) > 2 and ": " in divs[2].text:
-                    number = divs[2].text.split(": ")[1]
-                elif divs and ":" in divs[2].text:
+                if len(divs) > 2 and ":" in divs[2].text:
                     extract_text = re.sub(r'\s+', '', divs[2].text)
                     number = extract_text.split(":")[1]
                 elif divs:
