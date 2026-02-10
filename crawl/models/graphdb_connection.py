@@ -208,83 +208,83 @@ def get_sparql_session():
 # Helper Functions for Common Operations
 # ==========================================
 
-def init_repository():
-    """Initialize repository by loading ontology"""
-    logger.info("Initializing repository with ontology...")
+# def init_repository():
+#     """Initialize repository by loading ontology"""
+#     logger.info("Initializing repository with ontology...")
     
-    # Path to your ontology file
-    ontology_path = os.path.join(
-        os.path.dirname(__file__), 
-        'vietnamese_law_ontology.ttl'
-    )
+#     # Path to your ontology file
+#     ontology_path = os.path.join(
+#         os.path.dirname(__file__), 
+#         'vietnamese_law_ontology.ttl'
+#     )
     
-    if not os.path.exists(ontology_path):
-        logger.warning(f"Ontology file not found at {ontology_path}")
-        return
+#     if not os.path.exists(ontology_path):
+#         logger.warning(f"Ontology file not found at {ontology_path}")
+#         return
     
-    with get_sparql_session() as session:
-        # Read ontology file
-        with open(ontology_path, 'r', encoding='utf-8') as f:
-            ontology_content = f.read()
+#     with get_sparql_session() as session:
+#         # Read ontology file
+#         with open(ontology_path, 'r', encoding='utf-8') as f:
+#             ontology_content = f.read()
         
-        # Insert ontology into repository
-        insert_query = f"""
-        INSERT DATA {{
-            GRAPH <http://laws.vietnam.gov.vn/ontology> {{
-                {ontology_content}
-            }}
-        }}
-        """
+#         # Insert ontology into repository
+#         insert_query = f"""
+#         INSERT DATA {{
+#             GRAPH <http://laws.vietnam.gov.vn/ontology> {{
+#                 {ontology_content}
+#             }}
+#         }}
+#         """
         
-        session.execute_update(insert_query, add_prefixes=False)
-        logger.info("Ontology loaded successfully")
+#         session.execute_update(insert_query, add_prefixes=False)
+#         logger.info("Ontology loaded successfully")
 
 
-def clear_repository():
-    """Clear all data from repository"""
-    logger.warning("Clearing all data from repository...")
+# def clear_repository():
+#     """Clear all data from repository"""
+#     logger.warning("Clearing all data from repository...")
     
-    delete_query = "DELETE { ?s ?p ?o } WHERE { ?s ?p ?o }"
+#     delete_query = "DELETE { ?s ?p ?o } WHERE { ?s ?p ?o }"
     
-    with get_sparql_session() as session:
-        session.execute_update(delete_query, add_prefixes=False)
-        logger.info("Repository cleared")
+#     with get_sparql_session() as session:
+#         session.execute_update(delete_query, add_prefixes=False)
+#         logger.info("Repository cleared")
 
 
-def get_all_classes() -> List[Dict[str, str]]:
-    """Get all OWL classes in the ontology"""
-    query = """
-    SELECT ?class ?labelVi ?labelEn
-    WHERE {
-        ?class a owl:Class .
-        OPTIONAL { ?class rdfs:label ?labelVi FILTER(lang(?labelVi) = "vi") }
-        OPTIONAL { ?class rdfs:label ?labelEn FILTER(lang(?labelEn) = "en") }
-    }
-    ORDER BY ?class
-    """
+# def get_all_classes() -> List[Dict[str, str]]:
+#     """Get all OWL classes in the ontology"""
+#     query = """
+#     SELECT ?class ?labelVi ?labelEn
+#     WHERE {
+#         ?class a owl:Class .
+#         OPTIONAL { ?class rdfs:label ?labelVi FILTER(lang(?labelVi) = "vi") }
+#         OPTIONAL { ?class rdfs:label ?labelEn FILTER(lang(?labelEn) = "en") }
+#     }
+#     ORDER BY ?class
+#     """
     
-    with get_sparql_session() as session:
-        return session.execute_query(query)
+#     with get_sparql_session() as session:
+#         return session.execute_query(query)
 
 
-def get_all_properties() -> List[Dict[str, str]]:
-    """Get all properties in the ontology"""
-    query = """
-    SELECT DISTINCT ?property ?labelVi ?type
-    WHERE {
-        {
-            ?property a owl:ObjectProperty .
-            BIND("ObjectProperty" as ?type)
-        }
-        UNION
-        {
-            ?property a owl:DatatypeProperty .
-            BIND("DatatypeProperty" as ?type)
-        }
-        OPTIONAL { ?property rdfs:label ?labelVi FILTER(lang(?labelVi) = "vi") }
-    }
-    ORDER BY ?property
-    """
+# def get_all_properties() -> List[Dict[str, str]]:
+#     """Get all properties in the ontology"""
+#     query = """
+#     SELECT DISTINCT ?property ?labelVi ?type
+#     WHERE {
+#         {
+#             ?property a owl:ObjectProperty .
+#             BIND("ObjectProperty" as ?type)
+#         }
+#         UNION
+#         {
+#             ?property a owl:DatatypeProperty .
+#             BIND("DatatypeProperty" as ?type)
+#         }
+#         OPTIONAL { ?property rdfs:label ?labelVi FILTER(lang(?labelVi) = "vi") }
+#     }
+#     ORDER BY ?property
+#     """
     
-    with get_sparql_session() as session:
-        return session.execute_query(query)
+#     with get_sparql_session() as session:
+#         return session.execute_query(query)

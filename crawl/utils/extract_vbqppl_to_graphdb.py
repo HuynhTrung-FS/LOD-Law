@@ -2,7 +2,7 @@ import os
 from dotenv import find_dotenv, load_dotenv
 import requests
 from bs4 import BeautifulSoup
-from rdflib import Graph, Namespace, Literal, URIRef
+from rdflib import Graph, Namespace, Literal
 from rdflib.namespace import RDF, RDFS, XSD, OWL
 import re
 

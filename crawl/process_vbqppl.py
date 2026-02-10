@@ -2,7 +2,7 @@ import requests
 from bs4 import BeautifulSoup
 
 from queries.law_queries import LawQueries
-from utils.extract_data_to_graphdb import create_rdf_graph, insert_to_graphdb
+from utils.extract_vbqppl_to_graphdb import create_rdf_graph, insert_to_graphdb
 import re
 
 def process_and_insert(vbqppl_data):
@@ -22,19 +22,20 @@ def process_and_insert(vbqppl_data):
 def process_vbqppl():
     vbqppls = []
     count = 0
-    for vbqppl_id in range(1,2):
-        # with get_session() as session:
-        #     vbqppl_tmp = session.query(Vbqppl).filter_by(vbqppl_id=vbqppl_id).first()
-        #     if vbqppl_tmp:
-        #         print(f"vbqppl_id {vbqppl_id} already exists in database")
-        #         continue
-
+    empty_count = 0
+    MAX_EMPTY = 50
+    vbqppl_id = 1
+    while True:
         print(f"Get data vbqppl_id {vbqppl_id}")
         url_content = f'https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID={vbqppl_id}'
         try:
             response = requests.get(url_content, timeout=100)
             if response.status_code != 200:
                 print(f"Failed to fetch {vbqppl_id}: HTTP {response.status_code}, URL: {url_content}")
+                empty_count += 1
+                # If empty count exceeds MAX_EMPTY, break
+                if empty_count >= MAX_EMPTY:
+                    break
                 continue
 
             print(f"Fetching {url_content}")
@@ -75,7 +76,6 @@ def process_vbqppl():
             # Xử lý number từ table trong div.fulltext hoặc toanvan
             print("Finding table")
             table_html = content_html.find("table") if content_html else None
-            print("table_html content: ", table_html)
             number = None
             if table_html:
                 divs = table_html.find_all("div")
@@ -86,9 +86,13 @@ def process_vbqppl():
                 elif divs:
                     number = divs[-1].text  # Lấy div cuối nếu không có ": "
 
-            print("number content: ", number)
+            # check if vbqppl_id already exists
+            clean_number = re.sub(r'[/\s]', '-', number) if number else str(vbqppl_id)
+            vbqppl_tmp = LawQueries.get_document_by_uri("law:doc_" + clean_number)
+            if vbqppl_tmp:
+                print(f"vbqppl_id {vbqppl_id} already exists in database")
+                continue
             print("Creating Vbqppl object")
-            print(type_html)
             vbqppl = {
                 "vbqppl_id": vbqppl_id,
                 "content": content_html.text if content_html else toanvan.text,
@@ -98,7 +102,6 @@ def process_vbqppl():
             }
             print("Created Vbqppl object:", vbqppl)
             vbqppls.append(vbqppl)
-            print(create_rdf_graph(vbqppls))
 
             if count % 10 == 0:
                 process_and_insert(vbqppls)
@@ -108,13 +111,12 @@ def process_vbqppl():
         except Exception as e:
             print(f"Error fetching vbqppl_id {vbqppl_id}: {str(e)}")
             continue
+        vbqppl_id += 1
 
     # Lưu các bản ghi còn lại
     process_and_insert(vbqppls)
-    print(vbqppls)
     print("Successfully completed")
 
-process_vbqppl()
 # if __name__ == "__main__":
-#     a = LawQueries.get_all_laws()
-#     print(a)
+#     result = LawQueries.get_document_by_uri("law:doc_24-LĐ-NĐ")
+#     print(result)
